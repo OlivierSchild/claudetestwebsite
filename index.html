@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -30,15 +39,21 @@
     <meta property="twitter:image" content="https://websitebase.com/twitter-image.jpg">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
     
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" href="styles.css" as="style">
 </head>
 <body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    
     <!-- Structured Data / JSON-LD for SEO -->
     <script type="application/ld+json">
     {
@@ -105,19 +120,79 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "James O'Connor"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Switching to WebsiteBase was the best decision for my business. I can update my services and pricing whenever I need to, and they turn it around in a day or two. No more waiting weeks or paying extra fees!",
+          "itemReviewed": {
+            "@type": "Service",
+            "name": "WebsiteBase Website Subscription"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Maria Santos"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "I love that I can just email them when I need something changed. The site looks professional, loads fast, and I've gotten so many more bookings since we launched. Well worth the monthly fee.",
+          "itemReviewed": {
+            "@type": "Service",
+            "name": "WebsiteBase Website Subscription"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Thomas Müller"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Finally, a website service that actually makes sense for small businesses. The low setup fee got me started, and the monthly cost is less than what I was paying for hosting and maintenance separately. Plus they're always responsive.",
+          "itemReviewed": {
+            "@type": "Service",
+            "name": "WebsiteBase Website Subscription"
+          }
+        }
+      ]
+    }
+    </script>
     
     <!-- Header -->
     <header class="header">
         <nav class="nav container">
-            <div class="nav-brand">WebsiteBase</div>
+            <div class="nav-brand"><a href="index.html" style="text-decoration: none; color: inherit;">WebsiteBase</a></div>
             <ul class="nav-menu">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#faq">FAQ</a></li>
+                <li><a href="small-businesses.html">For Small Business</a></li>
+                <li><a href="unlimited-updates.html">Unlimited Updates</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="faq.html">FAQ</a></li>
                 <li><a href="#contact" class="btn-nav">Get Started</a></li>
             </ul>
-            <button class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -126,6 +201,7 @@
     </header>
 
     <!-- Hero Section -->
+    <main id="main-content">
     <section class="hero" aria-label="Main hero section">
         <div class="container hero-content">
             <div class="hero-text">
@@ -136,6 +212,10 @@
                     <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
                 </div>
                 <div class="hero-stats">
+                    <div class="stat">
+                        <strong>7-14 Days</strong>
+                        <span>Initial Build</span>
+                    </div>
                     <div class="stat">
                         <strong>€50-€100</strong>
                         <span>Setup Fee</span>
@@ -208,6 +288,212 @@
         </div>
     </section>
 
+    <!-- Trust Markers Section -->
+    <section class="trust-markers">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-number">5+</div>
+                    <div class="trust-label">Years Experience</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">200+</div>
+                    <div class="trust-label">Sites Delivered</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">&lt;24h</div>
+                    <div class="trust-label">Response Time</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">98%</div>
+                    <div class="trust-label">Client Satisfaction</div>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <p class="tech-label">Built with modern, reliable technology:</p>
+                <div class="tech-tags">
+                    <span>HTML5/CSS3</span>
+                    <span>JavaScript</span>
+                    <span>WordPress</span>
+                    <span>Webflow</span>
+                    <span>React</span>
+                    <span>Responsive Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Work / Portfolio Section -->
+    <section id="portfolio" class="portfolio" aria-labelledby="portfolio-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="portfolio-heading">Recent Work</h2>
+                <p class="section-subtitle">Real websites, real results for real businesses</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="assets/images/plumbing-website.jpg" alt="Emergency Plumbing Services website" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Emergency Plumbing Services</h3>
+                        <div class="portfolio-meta">
+                            <span class="industry">🔧 Home Services</span>
+                            <span class="turnaround">⏱️ 10 days</span>
+                        </div>
+                        <p class="portfolio-goal"><strong>Goal:</strong> Generate emergency call requests and build trust locally</p>
+                        <div class="portfolio-results">
+                            <div class="result-item">
+                                <strong>3x</strong> more phone calls
+                            </div>
+                            <div class="result-item">
+                                <strong>65%</strong> of visitors now call
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="assets/images/salon-website.jpg" alt="Bella Hair & Beauty Salon website" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Bella Hair & Beauty Salon</h3>
+                        <div class="portfolio-meta">
+                            <span class="industry">💆 Wellness</span>
+                            <span class="turnaround">⏱️ 12 days</span>
+                        </div>
+                        <p class="portfolio-goal"><strong>Goal:</strong> Online booking and showcase services</p>
+                        <div class="portfolio-results">
+                            <div class="result-item">
+                                <strong>40+</strong> bookings/month
+                            </div>
+                            <div class="result-item">
+                                <strong>2.5x</strong> new clients
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="assets/images/coaching-website.jpg" alt="Life Coach website" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Sarah Martin Coaching</h3>
+                        <div class="portfolio-meta">
+                            <span class="industry">💼 Professional Services</span>
+                            <span class="turnaround">⏱️ 8 days</span>
+                        </div>
+                        <p class="portfolio-goal"><strong>Goal:</strong> Establish authority and get consultation requests</p>
+                        <div class="portfolio-results">
+                            <div class="result-item">
+                                <strong>15+</strong> leads/month
+                            </div>
+                            <div class="result-item">
+                                <strong>80%</strong> increase in inquiries
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="assets/images/restaurant-website.jpg" alt="Italian Restaurant website" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Luigi's Italian Kitchen</h3>
+                        <div class="portfolio-meta">
+                            <span class="industry">🍽️ Hospitality</span>
+                            <span class="turnaround">⏱️ 14 days</span>
+                        </div>
+                        <p class="portfolio-goal"><strong>Goal:</strong> Menu display and table reservations</p>
+                        <div class="portfolio-results">
+                            <div class="result-item">
+                                <strong>50+</strong> reservations/week
+                            </div>
+                            <div class="result-item">
+                                <strong>35%</strong> more covers
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="case-studies" aria-labelledby="case-studies-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="case-studies-heading">How We Help Businesses Grow</h2>
+                <p class="section-subtitle">Quick snapshots of real transformations</p>
+            </div>
+            <div class="case-study-grid">
+                <div class="case-study">
+                    <div class="case-icon">⚡</div>
+                    <h3>Local Electrician Gets Booked Solid</h3>
+                    <div class="case-content">
+                        <p class="case-problem"><strong>Problem:</strong> Relying on word-of-mouth, losing jobs to competitors with better online presence</p>
+                        <p class="case-solution"><strong>What we built:</strong> Professional 5-page site with service areas, pricing guide, emergency contact form, and Google Maps integration</p>
+                        <p class="case-outcome"><strong>Outcome:</strong> 4x increase in quote requests within 2 months, now turning away work</p>
+                    </div>
+                </div>
+                <div class="case-study">
+                    <div class="case-icon">💪</div>
+                    <h3>Gym Doubles Membership Signups</h3>
+                    <div class="case-content">
+                        <p class="case-problem"><strong>Problem:</strong> Generic website builder site that didn't showcase their unique training programs</p>
+                        <p class="case-solution"><strong>What we built:</strong> Custom site with class schedule, trainer profiles, member testimonials, and trial class booking form</p>
+                        <p class="case-outcome"><strong>Outcome:</strong> 2x membership signups, 90% of new members found them online</p>
+                    </div>
+                </div>
+                <div class="case-study">
+                    <div class="case-icon">🏠</div>
+                    <h3>Real Estate Agent Closes More Deals</h3>
+                    <div class="case-content">
+                        <p class="case-problem"><strong>Problem:</strong> Outdated website from 2018, hard to update listings, losing potential buyers</p>
+                        <p class="case-solution"><strong>What we built:</strong> Modern property showcase site with easy-to-update listings, area guides, and contact forms</p>
+                        <p class="case-outcome"><strong>Outcome:</strong> 55% more viewing requests, updates listings herself in minutes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" aria-labelledby="testimonials-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="testimonials-heading">What Our Clients Say</h2>
+                <p class="section-subtitle">Real feedback from real business owners</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Switching to WebsiteBase was the best decision for my business. I can update my services and pricing whenever I need to, and they turn it around in a day or two. No more waiting weeks or paying extra fees!"</p>
+                    <div class="testimonial-author">
+                        <strong>James O'Connor</strong>
+                        <span>Plumbing Services, Dublin, Ireland</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I love that I can just email them when I need something changed. The site looks professional, loads fast, and I've gotten so many more bookings since we launched. Well worth the monthly fee."</p>
+                    <div class="testimonial-author">
+                        <strong>Maria Santos</strong>
+                        <span>Hair & Beauty Salon, Porto, Portugal</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Finally, a website service that actually makes sense for small businesses. The low setup fee got me started, and the monthly cost is less than what I was paying for hosting and maintenance separately. Plus they're always responsive."</p>
+                    <div class="testimonial-author">
+                        <strong>Thomas Müller</strong>
+                        <span>Business Coach, Munich, Germany</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Features Section -->
     <section id="features" class="features" aria-labelledby="features-heading">
         <div class="container">
@@ -261,6 +547,7 @@
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Starter Website</h3>
+                        <p class="plan-best-for">Best for simple online presence & credibility</p>
                         <div class="price">
                             <span class="currency">€</span>
                             <span class="amount">20</span>
@@ -273,7 +560,7 @@
                         <li>Custom design</li>
                         <li>Mobile responsive</li>
                         <li>Unlimited updates</li>
-                        <li>48-hour turnaround</li>
+                        <li>48-hour update turnaround</li>
                         <li>Contact form</li>
                         <li>Basic SEO optimization</li>
                         <li>Email support</li>
@@ -284,22 +571,24 @@
                     <div class="badge">Most Popular</div>
                     <div class="pricing-header">
                         <h3>Professional Website</h3>
+                        <p class="plan-best-for">Best for active marketing & lead generation</p>
                         <div class="price">
                             <span class="currency">€</span>
                             <span class="amount">30</span>
                             <span class="period">/month</span>
                         </div>
                         <div class="setup-fee">€100 setup fee</div>
+                        <p class="why-pro">Why Pro? 24h priority + advanced integrations + deeper SEO + analytics/blog for better conversions</p>
                     </div>
                     <ul class="pricing-features">
                         <li>Up to 10 pages</li>
                         <li>Premium custom design</li>
                         <li>Mobile responsive</li>
                         <li>Unlimited updates</li>
-                        <li>24-hour turnaround</li>
+                        <li>24-hour priority turnaround</li>
                         <li>Advanced forms & integrations</li>
                         <li>Full SEO optimization</li>
-                        <li>Priority support</li>
+                        <li>Priority support (front of queue)</li>
                         <li>Blog/news section</li>
                         <li>Analytics setup</li>
                     </ul>
@@ -308,6 +597,82 @@
             </div>
             <div class="pricing-note">
                 <p><strong>What's included in updates?</strong> Text, pricing, images, new pages, service additions, testimonials, FAQs, forms, CTAs, blog posts, landing pages, and more. Complex features like booking systems or custom portals may be quoted separately.</p>
+            </div>
+            
+            <!-- Update SLA & Support Details -->
+            <div class="sla-support-section">
+                <h3>How Updates & Support Work</h3>
+                <div class="sla-grid">
+                    <div class="sla-card">
+                        <h4>📬 How to Request Updates</h4>
+                        <ul>
+                            <li>Email us at <a href="mailto:hello@websitebase.com">hello@websitebase.com</a></li>
+                            <li>Use our simple online request form</li>
+                            <li>Direct access to your project manager</li>
+                            <li>No technical knowledge needed—just describe what you want</li>
+                        </ul>
+                    </div>
+                    <div class="sla-card">
+                        <h4>⏱️ Update Turnaround (SLA)</h4>
+                        <ul>
+                            <li><strong>Starter Plan:</strong> Most requests within 24-48 hours</li>
+                            <li><strong>Professional Plan:</strong> Priority queue with 24-hour turnaround</li>
+                            <li>Urgent requests handled first</li>
+                            <li>Simple changes (text, images) often same-day</li>
+                            <li>You'll always get an ETA when you submit</li>
+                        </ul>
+                    </div>
+                    <div class="sla-card">
+                        <h4>🎯 Priority Support Explained</h4>
+                        <ul>
+                            <li><strong>Professional Plan:</strong> Front of the queue for all requests</li>
+                            <li>Faster response time (&lt;4 hours vs &lt;24 hours)</li>
+                            <li>Direct phone/WhatsApp access during business hours</li>
+                            <li>Proactive suggestions and optimization</li>
+                            <li>Dedicated account manager</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature Comparison Table -->
+            <div class="feature-comparison">
+                <h3>What's Included vs What's Quoted Separately</h3>
+                <p class="comparison-intro">To avoid any surprises, here's exactly what's covered in your subscription:</p>
+                <div class="comparison-grid">
+                    <div class="comparison-column included">
+                        <h4>✓ Included in Your Subscription</h4>
+                        <ul>
+                            <li>Text and copy updates</li>
+                            <li>Image changes and optimization</li>
+                            <li>New pages and landing pages</li>
+                            <li>Service/product additions</li>
+                            <li>Testimonials and reviews</li>
+                            <li>FAQs and blog posts</li>
+                            <li>Contact forms and CTAs</li>
+                            <li>Pricing updates</li>
+                            <li>Menu/service list changes</li>
+                            <li>Social media links</li>
+                            <li>Basic analytics setup</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-column quoted">
+                        <h4>💬 Usually Quoted Separately</h4>
+                        <ul>
+                            <li>Booking/reservation systems</li>
+                            <li>Member login portals</li>
+                            <li>E-commerce functionality</li>
+                            <li>Custom dashboards</li>
+                            <li>Payment gateway integration</li>
+                            <li>Advanced API integrations</li>
+                            <li>Custom calculators/tools</li>
+                            <li>Multi-language sites</li>
+                            <li>Complex database features</li>
+                        </ul>
+                        <p class="quoted-note">We'll always discuss these upfront and provide a clear quote before any work begins.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -324,6 +689,17 @@
                     <div class="step-number">1</div>
                     <h3>Tell Us About Your Business</h3>
                     <p>Fill out our simple onboarding form with your business info, services, branding, and goals. It takes just a few minutes.</p>
+                    <div class="client-checklist">
+                        <p><strong>What you'll need to provide:</strong></p>
+                        <ul>
+                            <li>Logo & brand colors (optional—we can help with this)</li>
+                            <li>Services list + pricing</li>
+                            <li>Photos (or we can source quality stock images for you)</li>
+                            <li>Contact details + service area</li>
+                            <li>1-2 competitor sites you like (optional but helpful)</li>
+                        </ul>
+                        <p class="checklist-note">Don't have everything ready? No problem—we'll guide you through it.</p>
+                    </div>
                 </div>
                 <div class="step">
                     <div class="step-number">2</div>
@@ -381,6 +757,85 @@
                     <div class="business-icon">🎓</div>
                     <h4>Education</h4>
                     <p>Tutors, training centers, courses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ownership & Cancellation Section -->
+    <section class="ownership-section" aria-labelledby="ownership-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="ownership-heading">Your Website, Your Terms</h2>
+                <p class="section-subtitle">Complete transparency on ownership, cancellation, and transfers</p>
+            </div>
+            <div class="ownership-grid">
+                <div class="ownership-card">
+                    <h3>🚪 What Happens When You Cancel?</h3>
+                    <ul>
+                        <li>Your website stays live until the end of your current billing period</li>
+                        <li>No penalties or cancellation fees</li>
+                        <li>30-day notice appreciated but not required</li>
+                        <li>All your content and data is preserved</li>
+                    </ul>
+                </div>
+                <div class="ownership-card">
+                    <h3>📦 What You Keep</h3>
+                    <ul>
+                        <li>All content you provided (text, images, videos)</li>
+                        <li>Your business information and branding</li>
+                        <li>Customer data and form submissions</li>
+                        <li>Your domain name (if you own it)</li>
+                    </ul>
+                </div>
+                <div class="ownership-card">
+                    <h3>🔄 Transfer Options</h3>
+                    <ul>
+                        <li><strong>Static Export:</strong> Get HTML/CSS files to host anywhere (€150 one-time fee)</li>
+                        <li><strong>Full Handoff:</strong> Transfer to your developer with documentation (€250 one-time fee)</li>
+                        <li><strong>Timeline:</strong> Transfers completed within 5-7 business days</li>
+                        <li><strong>Support:</strong> 30-day post-transfer assistance included</li>
+                    </ul>
+                </div>
+                <div class="ownership-card">
+                    <h3>🌐 Domain & Hosting Handover</h3>
+                    <ul>
+                        <li>We'll provide all DNS settings and credentials</li>
+                        <li>Step-by-step guide for moving to your preferred host</li>
+                        <li>Help transferring your domain registration</li>
+                        <li>No lock-in: you're always in control</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ownership-note">
+                <p><strong>Bottom line:</strong> While you're with us, you get all the benefits of a professional website. If you ever decide to leave, we make it easy and fair. No tricks, no hostage situations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee-section" aria-labelledby="guarantee-heading">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-icon">🛡️</div>
+                <h2 id="guarantee-heading">Our Guarantee to You</h2>
+                <div class="guarantee-grid">
+                    <div class="guarantee-item">
+                        <h4>✓ Unlimited Revisions During Build</h4>
+                        <p>During your initial website build (7-14 days), we'll keep iterating until you're completely happy. No revision limits.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <h4>✓ 14-Day Launch Refinement Period</h4>
+                        <p>After launch, we'll continue making tweaks and refinements for 14 days to ensure everything is perfect. All included.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <h4>✓ No Lock-In Contract</h4>
+                        <p>Cancel anytime. We earn your business every month by delivering great service, not by trapping you in a contract.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <h4>✓ Transparent Turnaround</h4>
+                        <p>We commit to our SLA times. If we miss them, we'll make it right—and we track this so you can hold us accountable.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -462,7 +917,14 @@
                         <span class="faq-toggle">+</span>
                     </div>
                     <div class="faq-answer">
-                        <p>Yes, hosting is included in your monthly subscription. For domains, we can help you register one (typically €10-15/year) or connect your existing domain at no extra cost.</p>
+                        <p>Yes, hosting is included in your monthly subscription with the following features:</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li><strong>SSL Certificate:</strong> Free SSL included for secure HTTPS</li>
+                            <li><strong>Daily Backups:</strong> Automatic daily backups with 30-day retention</li>
+                            <li><strong>99.9% Uptime:</strong> Reliable hosting with minimal downtime</li>
+                            <li><strong>Email Hosting:</strong> Not included, but we can recommend affordable providers (Google Workspace, Zoho Mail, etc.) or help you set up forwarding</li>
+                        </ul>
+                        <p style="margin-top: 10px;">For domains, we can help you register one (typically €10-15/year) or connect your existing domain at no extra cost.</p>
                     </div>
                 </div>
             </div>
@@ -474,30 +936,62 @@
         <div class="container">
             <div class="cta-content">
                 <h2 id="contact-heading">Ready to Get Started?</h2>
-                <p>Join the businesses that are already growing with a website that stays current.</p>
+                <p>Tell us about your business and let's build something great together.</p>
                 <form class="contact-form" id="contactForm">
                     <div class="form-row">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                        <input type="email" name="email" placeholder="Your Email" required>
+                        <input type="text" name="name" placeholder="Your Name *" required>
+                        <input type="text" name="business" placeholder="Business Name *" required>
                     </div>
                     <div class="form-row">
+                        <input type="email" name="email" placeholder="Email Address *" required>
                         <input type="tel" name="phone" placeholder="Phone Number">
-                        <input type="text" name="business" placeholder="Business Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="url" name="website" placeholder="Current Website (if you have one)">
+                    </div>
+                    <div class="form-row">
+                        <select name="businessType" required>
+                            <option value="">Business Type *</option>
+                            <option value="tradespeople">Tradespeople (plumber, electrician, etc.)</option>
+                            <option value="wellness">Wellness & Health</option>
+                            <option value="professional">Professional Services</option>
+                            <option value="hospitality">Hospitality (restaurant, cafe, hotel)</option>
+                            <option value="retail">Retail</option>
+                            <option value="education">Education</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select name="goal" required>
+                            <option value="">Primary Goal *</option>
+                            <option value="leads">Generate more leads</option>
+                            <option value="calls">Get more phone calls</option>
+                            <option value="bookings">Increase bookings/appointments</option>
+                            <option value="sales">Drive online sales</option>
+                            <option value="brand">Build brand awareness</option>
+                            <option value="other">Other</option>
+                        </select>
                     </div>
                     <select name="plan" required>
-                        <option value="">Select a plan</option>
-                        <option value="starter">Starter Website (€20/month)</option>
-                        <option value="professional">Professional Website (€30/month)</option>
-                        <option value="not-sure">Not sure yet</option>
+                        <option value="">Select a Plan *</option>
+                        <option value="starter">Starter Website (€20/month + €50 setup)</option>
+                        <option value="professional">Professional Website (€30/month + €100 setup)</option>
+                        <option value="not-sure">Not sure yet - need advice</option>
                     </select>
-                    <textarea name="message" rows="4" placeholder="Tell us about your business and what you need..."></textarea>
-                    <button type="submit" class="btn btn-primary">Get Your Free Consultation</button>
+                    <textarea name="message" rows="4" placeholder="Anything else you'd like us to know? (Special requirements, timeline, questions, etc.)"></textarea>
+                    <button type="submit" class="btn btn-primary">Request a Free Consultation</button>
+                    <p class="form-privacy">We'll review your info and get back to you within 24 hours with next steps.</p>
                 </form>
-                <p class="form-note">Or email us at <a href="mailto:hello@websitebase.com" aria-label="Email WebsiteBase">hello@websitebase.com</a></p>
+                <div id="formConfirmation" class="form-confirmation" style="display: none;">
+                    <div class="confirmation-icon">✓</div>
+                    <h3>Thank You!</h3>
+                    <p>We've received your request and will contact you within 24 hours to discuss your project. Check your email for a confirmation.</p>
+                    <button class="btn btn-secondary" onclick="document.getElementById('formConfirmation').style.display='none'; document.getElementById('contactForm').style.display='block'; document.getElementById('contactForm').reset();">Send Another Request</button>
+                </div>
+                <p class="form-note">Or email us directly at <a href="mailto:hello@websitebase.com" aria-label="Email WebsiteBase">hello@websitebase.com</a></p>
             </div>
         </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
         <div class="container">
@@ -507,17 +1001,20 @@
                     <p>Professional custom websites as a subscription. Low setup fee, fast updates, ongoing support.</p>
                 </div>
                 <div class="footer-section">
-                    <h4>Services</h4>
+                    <h4>Pages</h4>
                     <ul>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="small-businesses.html">For Small Business</a></li>
+                        <li><a href="unlimited-updates.html">Unlimited Updates</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>Support</h4>
                     <ul>
-                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
                         <li><a href="#contact">Contact</a></li>
                         <li><a href="mailto:hello@websitebase.com">Email Us</a></li>
                     </ul>
@@ -530,13 +1027,22 @@
                         <li><a href="#">Instagram</a></li>
                     </ul>
                 </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 WebsiteBase. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">WebsiteBase | Email: <a href="mailto:hello@websitebase.com" style="color: inherit; text-decoration: underline;">hello@websitebase.com</a> | EU-based service</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
